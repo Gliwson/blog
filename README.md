@@ -10,7 +10,7 @@ Klucz JWT nie jest już w repozytorium. Przed uruchomieniem z profilem `prod` (t
 export JHIPSTER_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET="$(openssl rand -base64 64 | tr -d '\n')"
 ```
 
-Bez tej zmiennej aplikacja w profilu `prod` nie wystartuje. Domyślne konta `admin/admin` i `user/user` z Liquibase (`src/main/resources/config/liquibase/users.csv`) zmień od razu po pierwszym uruchomieniu.
+Bez tej zmiennej aplikacja w profilu `prod` nie wystartuje. Domyślne konta `admin/admin` i `user/user` z Liquibase (`src/main/resources/config/liquibase/data/user.csv`) zmień od razu po pierwszym uruchomieniu.
 
 This application was generated using JHipster 6.1.2, you can find documentation and help at [https://www.jhipster.tech/documentation-archive/v6.1.2](https://www.jhipster.tech/documentation-archive/v6.1.2).
 
