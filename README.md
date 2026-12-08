@@ -195,3 +195,14 @@ To configure CI for your project, run the ci-cd sub-generator (`jhipster ci-cd`)
 [protractor]: https://angular.github.io/protractor/
 [leaflet]: http://leafletjs.com/
 [definitelytyped]: http://definitelytyped.org/
+
+## Konfiguracja produkcyjna (sekrety)
+
+Profil `prod` nie zawiera już sekretów w repozytorium. Przed uruchomieniem ustaw zmienne środowiskowe:
+
+- `JHIPSTER_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET` – wymagany klucz JWT (`openssl rand -base64 64`),
+- `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_PASSWORD` – baza danych (profil `prod`; na Heroku `JDBC_DATABASE_*`).
+
+Na Heroku: `heroku config:set JHIPSTER_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET=...`.
+
+Uwaga: stack (Spring Boot 2.1, Angular 8, Node 10) jest przestarzały; kompilacja backendu działa na JDK 11/21 (`mvn -DskipTests -Denforcer.skip=true -Dskip.npm -Dskip.installnodenpm compile`).

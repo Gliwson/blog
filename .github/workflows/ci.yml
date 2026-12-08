@@ -1,0 +1,17 @@
+name: CI
+on:
+  push:
+    branches: [master]
+  pull_request:
+jobs:
+  backend-compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+          cache: maven
+      - name: Kompilacja backendu (bez frontendu)
+        run: mvn -B -DskipTests -Dskip.npm -Dskip.installnodenpm compile
