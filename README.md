@@ -1,5 +1,17 @@
 # blog
 
+> Projekt szkoleniowy na bazie tutorialu „Get Started with JHipster 6” (Matt Raible): JHipster 6.1.2, Spring Boot 2.1, Angular 8, Java 8. Niewspierany – nie wdrażać produkcyjnie bez aktualizacji.
+
+## Sekrety (profil `prod`)
+
+Klucz JWT nie jest już w repozytorium. Przed uruchomieniem z profilem `prod` (także na Heroku) ustaw:
+
+```
+export JHIPSTER_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET="$(openssl rand -base64 64 | tr -d '\n')"
+```
+
+Bez tej zmiennej aplikacja w profilu `prod` nie wystartuje. Domyślne konta `admin/admin` i `user/user` z Liquibase (`src/main/resources/config/liquibase/users.csv`) zmień od razu po pierwszym uruchomieniu.
+
 This application was generated using JHipster 6.1.2, you can find documentation and help at [https://www.jhipster.tech/documentation-archive/v6.1.2](https://www.jhipster.tech/documentation-archive/v6.1.2).
 
 ## Development
